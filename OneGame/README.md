@@ -7,7 +7,7 @@ Fast, minimalist PC game search engine with HowLongToBeat times, Linux compatibi
 OneGame includes a Node/Express API (`/api/search`, `/api/game/:id`) to query Steam, GOG, CheapShark, ProtonDB, Wikipedia, and AreWeAntiCheatYet without browser CORS blocks, so deploy it to any Node or serverless host:
 
 ### Option 1: Vercel
-- Push `tuxdeck/` to GitHub and import into Vercel (`vercel.json` and `api/index.js` are preconfigured).
+- Push `OneGame/` to GitHub and import into Vercel (`vercel.json` and `api/index.js` are preconfigured).
 - Vercel automatically serves `dist/` and routes `/api/*` to `api/index.js`.
 
 ### Option 2: Render (`render.yaml` included)
