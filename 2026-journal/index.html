@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 · A Year in Pages — Raz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="realm-santiniketan">
+  <!-- Full-screen Live Ambient Particle Canvas -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Soft Atmospheric Gradients -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sky-orb orb-a"></div>
+    <div class="sky-orb orb-b"></div>
+    <div class="sky-grain"></div>
+  </div>
+
+  <!-- Reading Progress Hairline -->
+  <div class="top-progress" aria-hidden="true"><div id="top-progress-fill"></div></div>
+
+  <!-- Edge-to-Edge Sticky Header -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="#hero" class="brand-mark">
+        <span class="brand-dot"></span>
+        <span>2026 · Journal</span>
+      </a>
+      <div class="realm-switcher" role="group" aria-label="Realm Switch">
+        <button class="switch-btn active" data-realm="santiniketan">🌿 Jan–Jun · Santiniketan</button>
+        <button class="switch-btn" data-realm="alexandria">🏛️ Jul–Dec · Alexandria</button>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="hud-stat" title="Bad Habits Cleared">
+        <span>⚡ Habits</span>
+        <strong id="habits-cleared-count">0/4</strong>
+      </div>
+      <button id="btn-cat-jump" class="pill-btn" title="Jump to real-life cats">
+        🐾 Cats <strong id="cats-found-count">0/4</strong>
+      </button>
+      <button id="btn-mount-toggle" class="pill-btn mount-toggle-btn" title="Swap companion">
+        <span id="mount-emoji">🐎</span>
+        <span id="mount-label">Black Horse</span>
+      </button>
+      <button id="btn-sound-toggle" class="pill-btn icon-btn" title="Toggle chime sound">🔊</button>
+      <button id="btn-drawer-toggle" class="pill-btn icon-btn" title="Open chapter index">☰</button>
+    </div>
+  </header>
+
+  <!-- Floating Right-Edge Chapter Navigation Rail (Wide Screens) -->
+  <nav id="chapter-rail" class="chapter-rail" aria-label="Quick Chapter Navigation"></nav>
+
+  <!-- Slide-out Contents Drawer -->
+  <aside id="contents-drawer" class="contents-drawer hidden">
+    <div class="drawer-head">
+      <h3>2026 Contents</h3>
+      <button id="btn-drawer-close" class="drawer-close">&times;</button>
+    </div>
+    <div id="drawer-links" class="drawer-links"></div>
+  </aside>
+  <div id="drawer-scrim" class="drawer-scrim hidden"></div>
+
+  <!-- FULL-SCREEN HERO STAGE -->
+  <section id="hero" class="hero-stage">
+    <div class="hero-grid">
+      <div class="hero-copy reveal in-view">
+        <div class="hero-eyebrow">2026 Interactive Story · Made for Manal</div>
+        <h1>A Year I Never<br /><em>Journaled,</em><br />Turned Into Worlds.</h1>
+        <p class="hero-lead">
+          From lush Santiniketan paddy fields on a <strong>Black Horse</strong> to Alexandria’s
+          coastal breeze &amp; Pyramids on a <strong>Camel</strong> — with real trip memories,
+          habits to pop, four real-life cats, and a sealed gift waiting at the end.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#chapter-0" class="btn-primary">Begin the Journey ↓</a>
+          <a href="#cats-section" class="btn-ghost">🐾 Meet the 4 Cats</a>
+          <a href="#chapter-3" class="btn-ghost">📷 (1) Trip Memories</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric"><strong>2</strong><span>Worlds</span></div>
+          <div class="metric"><strong>8</strong><span>Chapters</span></div>
+          <div class="metric"><strong>14</strong><span>Trip Photos &amp; Clips</span></div>
+          <div class="metric"><strong>4</strong><span>Real-Life Cats</span></div>
+        </div>
+      </div>
+
+      <!-- Live Drifting Polaroid Collage -->
+      <div class="hero-collage" id="hero-collage" aria-hidden="false">
+        <figure class="polaroid p-main" data-depth="0.04">
+          <img src="pic/WhatsApp Image 2027-01-01 at 1.40.42 AM.jpeg" alt="Golden sunset over paddy fields" />
+          <figcaption>Santiniketan dusk · (1)</figcaption>
+        </figure>
+        <figure class="polaroid p-top-right" data-depth="0.07">
+          <img src="pic/WhatsApp Image 2027-01-01 at 1.41.53 AM.jpeg" alt="Campus lap-climbing cat" />
+          <figcaption>Lap-climber cat · (2)</figcaption>
+        </figure>
+        <figure class="polaroid p-bottom-left" data-depth="0.06">
+          <img src="pic/WhatsApp Image 2027-01-01 at 1.41.16 AM.jpeg" alt="Evening sky over open fields" />
+          <figcaption>Riding with broo</figcaption>
+        </figure>
+        <div class="floating-badge fb-1">🐎 Black Horse · Jan–Jun</div>
+        <div class="floating-badge fb-2">🐪 Camel &amp; Pyramids · Jul–Dec</div>
+      </div>
+    </div>
+
+    <!-- Full-Bleed Animated Panorama Scenery along Hero Bottom -->
+    <div class="hero-panorama">
+      <!-- Santiniketan SVG Panorama -->
+      <svg class="pano-svg pano-santiniketan" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="santSun" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fde047" stop-opacity="0.75"/>
+            <stop offset="100%" stop-color="#ea580c" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <circle cx="960" cy="115" r="95" fill="url(#santSun)"/>
+        <g class="birds">
+          <path d="M840 72 q10 -10 20 0 q10 -10 20 0" stroke="#fef3c7" stroke-opacity="0.65" stroke-width="2" fill="none"/>
+          <path d="M880 54 q8 -8 16 0 q8 -8 16 0" stroke="#fef3c7" stroke-opacity="0.5" stroke-width="1.8" fill="none"/>
+          <path d="M1030 66 q9 -9 18 0 q9 -9 18 0" stroke="#fef3c7" stroke-opacity="0.55" stroke-width="1.8" fill="none"/>
+        </g>
+        <path d="M0 165 Q240 120 490 155 T980 145 T1440 160 L1440 240 L0 240 Z" fill="#1b4332"/>
+        <path d="M0 185 Q320 150 640 180 T1240 172 T1440 182 L1440 240 L0 240 Z" fill="#14532d"/>
+        <path d="M0 208 Q360 194 760 205 T1440 198 L1440 240 L0 240 Z" fill="#7c3d28"/>
+        <!-- Tall eucalyptus & palm silhouettes -->
+        <g fill="#0d2b1f">
+          <rect x="92" y="96" width="6" height="90"/><ellipse cx="95" cy="94" rx="22" ry="30"/>
+          <rect x="130" y="108" width="5" height="78"/><ellipse cx="133" cy="106" rx="18" ry="26"/>
+          <rect x="1280" y="92" width="6" height="94"/><ellipse cx="1283" cy="90" rx="24" ry="32"/>
+          <rect x="1325" y="110" width="5" height="78"/><ellipse cx="1328" cy="108" rx="18" ry="25"/>
+          <rect x="330" y="118" width="5" height="65"/><circle cx="332" cy="116" r="18"/>
+          <rect x="1115" y="115" width="5" height="68"/><circle cx="1117" cy="112" r="20"/>
+        </g>
+      </svg>
+
+      <!-- Alexandria & Pyramids SVG Panorama -->
+      <svg class="pano-svg pano-alexandria" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="alexSun" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#fef08a" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <polygon points="186,102 680,35 680,128" fill="url(#beamGrad)" class="lighthouse-beam"/>
+        <!-- Lighthouse hint -->
+        <rect x="172" y="100" width="22" height="70" fill="#e2e8f0" opacity="0.65"/>
+        <circle cx="183" cy="102" r="6" fill="#fef08a"/>
+        <!-- 3 Iconic Pyramids -->
+        <polygon points="880,192 1030,48 1180,192" fill="#d97706" opacity="0.55"/>
+        <polygon points="1030,48 1085,192 1180,192" fill="#92400e" opacity="0.55"/>
+        <polygon points="1090,192 1210,76 1330,192" fill="#f59e0b" opacity="0.48"/>
+        <polygon points="1210,76 1255,192 1330,192" fill="#b45309" opacity="0.48"/>
+        <polygon points="780,192 855,120 930,192" fill="#eab308" opacity="0.42"/>
+        <!-- Mediterranean Sea & Coastal Promenade -->
+        <path d="M0 170 Q180 156 360 170 T720 168 T1080 172 T1440 168 L1440 240 L0 240 Z" fill="#0e7490"/>
+        <path d="M0 190 Q240 178 480 192 T960 188 T1440 192 L1440 240 L0 240 Z" fill="#0891b2" opacity="0.8"/>
+        <path d="M0 208 Q360 198 720 210 T1440 204 L1440 240 L0 240 Z" fill="#d6b26e"/>
+        <!-- Oasis Palm Silhouettes -->
+        <g fill="#14532d" opacity="0.82">
+          <rect x="420" y="132" width="6" height="72"/>
+          <ellipse cx="423" cy="130" rx="28" ry="8" transform="rotate(-18 423 130)"/>
+          <ellipse cx="423" cy="130" rx="28" ry="8" transform="rotate(18 423 130)"/>
+          <rect x="640" y="138" width="5" height="66"/>
+          <ellipse cx="642" cy="136" rx="24" ry="7" transform="rotate(-22 642 136)"/>
+          <ellipse cx="642" cy="136" rx="24" ry="7" transform="rotate(20 642 136)"/>
+        </g>
+      </svg>
+
+      <!-- Animated Companion Silhouette on Hero Horizon -->
+      <div class="hero-companion" id="hero-companion"></div>
+    </div>
+  </section>
+
+  <!-- FULL-WIDTH CHAPTERS CONTAINER -->
+  <main class="main-full">
+    <section id="chapters-container" class="chapters-flow"></section>
+
+    <!-- FULL-WIDTH REAL-LIFE CATS SIDE QUEST (2) -->
+    <section id="cats-section" class="cats-section reveal">
+      <div class="section-banner">
+        <div>
+          <span class="section-kicker">🐾 Side Quest · (2) Real-Life Encounters</span>
+          <h2>Cats I Met Along the Way</h2>
+          <p>Hover to peek · Click any cat to open its custom-themed fun-fact room, flip photos, and pet it!</p>
+        </div>
+        <div class="cat-progress-badge">
+          <span id="cat-banner-progress">0 of 4 discovered</span>
+        </div>
+      </div>
+      <div id="cats-grid" class="cats-showcase-grid"></div>
+    </section>
+
+    <!-- FULL-SCREEN CINEMATIC FINALE: SEALED GIFT LETTER -->
+    <section id="gift-section" class="gift-stage reveal">
+      <div class="gift-inner">
+        <div class="envelope-stage" id="envelope-stage">
+          <div class="envelope-closed" id="envelope-closed" role="button" tabindex="0" aria-label="Unseal final letter">
+            <div class="envelope-flap"></div>
+            <div class="envelope-body">
+              <div class="wax-seal-btn">💌</div>
+              <div class="env-kicker">Final Greetings &amp; A Little Gift</div>
+              <h2>Tap the Wax Seal to Open</h2>
+              <p>A short promise, New Year wishes for your family, and something I finally wanted to tell you.</p>
+            </div>
+          </div>
+
+          <div class="envelope-letter hidden" id="envelope-letter">
+            <div class="letter-top">
+              <span class="letter-badge">Final Greetings · 2026 → 2027</span>
+              <span class="letter-date">With Gratitude</span>
+            </div>
+            <h2>Happy New Year to You &amp; Your Family</h2>
+            <p class="letter-p">
+              All and all, I wish a Happy New Year to you and to your family —
+              <strong>Mr Uncle, Mrs Aunty, Bro Khaled, and your big sissy</strong>.
+              Hope you will be enjoying a good life. May God bring <em>rizq</em> and <em>barakah</em> in our families.
+            </p>
+            <div class="gift-reveal-box">
+              <span class="gift-tag">A Little Gift</span>
+              <p>
+                Actually there is no friend in my life who lasted long, so I didn’t give much information to them —
+                but for your case, many things you know. When we first met I also thought we wouldn’t last long,
+                so I used online nicknames like <em>Ryan, Rumi, Emwazi, Afriyaan…</em>
+              </p>
+              <p class="real-name-reveal">
+                In real life, I’m called <strong>Mohammed Ferdous</strong> — or <strong>“Raz”</strong>,
+                a home nickname given by my great-great-grandfather who passed away in late 2025.
+              </p>
+              <p class="letter-closing">
+                I’m really sorry for that, and I hope you understand my situation.
+                Thank you for being the nicest thing of 2026.
+              </p>
+            </div>
+            <div class="letter-actions">
+              <button id="btn-replay-fireworks" class="btn-primary">✨ Launch Lantern Sparks</button>
+              <a href="#hero" class="btn-ghost">↑ Back to Start</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- EDGE-TO-EDGE BOTTOM COMPANION BAR -->
+  <footer class="companion-dock" aria-label="Reading progress companion">
+    <div class="dock-left">
+      <strong id="dock-realm-label">Jan–Jun · Santiniketan</strong>
+      <span id="dock-chapter-label">Cover</span>
+    </div>
+    <div class="dock-track">
+      <div class="dock-fill" id="dock-fill"></div>
+      <div class="dock-runner" id="dock-runner">🐎</div>
+    </div>
+    <div class="dock-right">
+      <span id="dock-pct">0%</span>
+    </div>
+  </footer>
+
+  <!-- Custom-Themed Cat Modal (Multi-Photo + Pet Hearts + Animated Deco) -->
+  <div id="cat-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="cat-card" class="modal-card cat-modal-card">
+      <button class="modal-close" id="close-cat" aria-label="Close">&times;</button>
+      <div id="cat-theme-rain" class="cat-theme-rain" aria-hidden="true"></div>
+      <div id="cat-viewfinder" class="viewfinder-overlay hidden" aria-hidden="true">
+        <span>[ NO FRAME ]</span>
+      </div>
+
+      <div class="cat-modal-grid">
+        <div class="cat-gallery-col">
+          <div class="cat-photo-stage">
+            <img id="cat-photo" src="" alt="Real life cat" />
+            <div id="cat-hearts-layer" class="cat-hearts-layer" aria-hidden="true"></div>
+          </div>
+          <div id="cat-thumb-strip" class="cat-thumb-strip"></div>
+        </div>
+
+        <div class="cat-info-col">
+          <div class="cat-badges">
+            <span class="cat-tag-pill">🐾 Real-Life Cat (2)</span>
+            <span id="cat-theme-tag" class="cat-theme-pill">Theme</span>
+          </div>
+          <h2 id="cat-name"></h2>
+          <p id="cat-story" class="cat-story"></p>
+
+          <div class="fun-fact-panel">
+            <div class="fun-fact-kicker">✨ Fun Fact About Raz</div>
+            <p id="cat-fun-fact" class="fun-fact-hand"></p>
+          </div>
+
+          <div class="cat-modal-actions">
+            <button id="btn-pet-cat" class="btn-pet">🐾 Pet This Cat (<span id="pet-count">0</span>)</button>
+            <div id="cat-deco" class="cat-deco"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enhanced Full-Screen Lightbox for (1) Media -->
+  <div id="lightbox" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <button class="lightbox-nav lb-prev" id="lb-prev" aria-label="Previous media">‹</button>
+    <div class="lightbox-inner">
+      <button class="modal-close lb-close" id="close-lightbox" aria-label="Close">&times;</button>
+      <div id="lightbox-content" class="lightbox-content"></div>
+      <div class="lightbox-meta">
+        <span id="lightbox-caption"></span>
+        <strong id="lightbox-counter">1 / 14</strong>
+      </div>
+    </div>
+    <button class="lightbox-nav lb-next" id="lb-next" aria-label="Next media">›</button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
